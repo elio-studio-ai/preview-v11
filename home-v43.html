@@ -2891,7 +2891,19 @@ tl.eventCallback('onUpdate',function(){
   kick();
 });
 window.__elioLite=window.__elioLite||[];
-window.__elioLite.push(function(){try{sc3.classList.add('sc3-nogl');var c=sc3.querySelector('.sc3-gl');if(c&&c.parentNode)c.parentNode.removeChild(c);if(window.ScrollTrigger)ScrollTrigger.refresh()}catch(e){}});
+window.__elioLite.push(function(){try{
+ sc3.classList.add('sc3-nogl');
+ if(tl&&tl.scrollTrigger)tl.scrollTrigger.kill();
+ if(tl)tl.kill();
+ var c=sc3.querySelector('.sc3-gl');if(c&&c.parentNode)c.parentNode.removeChild(c);
+ try{gsap.set(sc3.querySelector('.sc3-frame'),{opacity:1,scale:1,x:0,y:0,clearProps:'transform'});
+     gsap.set(sc3.querySelector('.sc3-kick'),{opacity:1,y:0});
+     gsap.set(sc3.querySelector('.sc3-title'),{opacity:1,y:0});}catch(e){}
+ var _p1=sc3.querySelector('.sc3-pn-1'),_p2=sc3.querySelector('.sc3-pn-2');
+ if(_p1)_p1.style.opacity=1;if(_p2)_p2.style.opacity=0;
+ cssFallback();
+ if(window.ScrollTrigger)ScrollTrigger.refresh();
+}catch(e){}});
 })();
 </script>
 <script id="v43-scene4-js">

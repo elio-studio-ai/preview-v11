@@ -1981,10 +1981,10 @@ function playIntro(){
  '<g clip-path="url(#slit)" fill="none" stroke="var(--pst)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">'+
  '<g class="lt le"><path d="M107 552H237"/><path d="M107 627.5H225"/><path d="M107 705.5H237"/></g><g class="lt ll"><path d="M420 548V682Q420 708 446 708H561"/></g><g class="lt li"><path d="M765 548V709"/></g></g>'+
  '<g fill="none" stroke="var(--o2)" stroke-width="14" stroke-linecap="round"><ellipse class="so" pathLength="1" cx="1026" cy="634" rx="94" ry="91"/></g></svg>';
- var rg=document.createElement('div');rg.id='rg18';rg.className='rg';rg.style.display='none';document.body.appendChild(rg);
+ var rg=document.createElementNS('http://www.w3.org/2000/svg','svg');rg.id='rg18';rg.setAttribute('class','rg');rg.style.display='none';document.body.appendChild(rg);var rgc=document.createElementNS('http://www.w3.org/2000/svg','circle');rgc.setAttribute('fill','none');rgc.style.stroke='var(--o2)';rg.appendChild(rgc);var rgst=document.createElement('style');rgst.textContent='#rg18{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:1001;pointer-events:none;transform:none;border:0;border-radius:0;overflow:visible}';document.head.appendChild(rgst);
  gsap.set('.lt',{y:150,opacity:0});gsap.set('.so',{strokeDasharray:1,strokeDashoffset:1,opacity:1});
  var P={r:0};
- function hole(){var m='radial-gradient(circle at '+P.x+'px '+P.y+'px, transparent '+P.r+'px, #000 '+(P.r+1.5)+'px)';ld.style.webkitMaskImage=m;ld.style.maskImage=m;rg.style.width=rg.style.height=(P.r*2)+'px';rg.style.left=P.x+'px';rg.style.top=P.y+'px';rg.style.borderWidth=P.th+'px'}
+ function hole(){var m='radial-gradient(circle at '+P.x+'px '+P.y+'px, transparent '+P.r+'px, #000 '+(P.r+1.5)+'px)';ld.style.webkitMaskImage=m;ld.style.maskImage=m;rgc.setAttribute('cx',P.x);rgc.setAttribute('cy',P.y);rgc.setAttribute('r',Math.max(0,P.r-P.th/2));rgc.setAttribute('stroke-width',P.th)}
  function expand(){var o=$('.so',lg).getBoundingClientRect(),svg=$('svg',lg).getBoundingClientRect(),sc=svg.width/1062;
   P.x=o.left+o.width/2;P.y=o.top+o.height/2;P.r=o.width/2;P.th=14*sc;rg.style.display='block';hole();
   gsap.set('.so',{opacity:0});

@@ -604,6 +604,36 @@ html[lang=ar] .v41trk{letter-spacing:0;font-size:clamp(2.2rem,11vw,6rem);line-he
 }
 </style>
 
+<style id="v43-scene3">
+/* ELIO v43 — Scene 03: product transformation (WebGL wipe) */
+.sc3{position:relative;background:#221C16;color:#E3D6C5;overflow:clip}
+.sc3-pin{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.6vh,18px);padding:clamp(48px,7vh,80px) 20px;text-align:center}
+.sc3-kick{margin:0;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#FF7A00;font-weight:600}
+[dir="rtl"] .sc3-kick{letter-spacing:.06em}
+.sc3-title{margin:0;font-size:clamp(24px,4.2vw,48px);font-weight:800;line-height:1.25;max-width:24ch}
+.sc3-stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sc3-frame{position:relative;width:min(340px,74vw,44vh);border-radius:16px;overflow:hidden;border:1px solid rgba(227,214,197,.16);box-shadow:0 30px 80px rgba(0,0,0,.5);background:#171310}
+@media (min-width:900px){.sc3-frame{width:min(380px,40vh)}}
+.sc3-gl{display:block;width:100%;height:auto;aspect-ratio:738/1100}
+.sc3-cssfb{display:none;position:relative;width:100%;aspect-ratio:738/1100}
+.sc3-cssfb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc3-cssfb .sc3-fb-b{clip-path:inset(0 0 0 calc(var(--p,0)*100%))}
+[dir="ltr"] .sc3-cssfb .sc3-fb-b{clip-path:inset(0 0 0 calc(var(--p,0)*100%))}
+.sc3-nogl .sc3-gl{display:none}
+.sc3-nogl .sc3-cssfb{display:block}
+.sc3-tag{position:absolute;top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(23,19,16,.72);backdrop-filter:blur(4px);color:#E3D6C5;border:1px solid rgba(227,214,197,.2);transition:opacity .3s}
+.sc3-tag-before{inset-inline-start:12px}
+.sc3-tag-after{inset-inline-end:12px;color:#FF7A00;border-color:rgba(255,122,0,.4)}
+.sc3-pairname{margin:0;font-size:13px;color:rgba(227,214,197,.6);position:relative;height:1.4em;width:100%}
+.sc3-pairname span{position:absolute;inset:0;transition:opacity .4s}
+.sc3-pn-2{opacity:0}
+.sc3-flash{position:absolute;inset:0;background:#FF7A00;opacity:0;pointer-events:none;z-index:5}
+/* reduced motion: static final state */
+.sc3-static .sc3-cssfb{display:block}
+.sc3-static .sc3-cssfb .sc3-fb-b{clip-path:none;--p:1}
+.sc3-static .sc3-gl{display:none}
+</style>
+
 </head>
 <body><div id="ld15" aria-hidden="true"><div class="cu t"></div><div class="cu b"></div><div class="ld-r a"></div><div class="ld-r b"></div><div class="lg"></div><div class="ld-st">STUDIO</div><div class="ld-tg">AI Product &amp; Fashion Photography</div></div>
 
@@ -638,6 +668,26 @@ html[lang=ar] .v41trk{letter-spacing:0;font-size:clamp(2.2rem,11vw,6rem);line-he
   <p class="sc2-outro"><span data-en="Now? The photo itself is enough.">دلوقتي؟ الصورة نفسها تكفي.</span></p>
   <div class="sc2-dim" aria-hidden="true"></div>
   <div class="sc2-flash" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section id="transform" class="sc3" aria-label="التحول" data-en-aria-label="The transformation">
+ <div class="sc3-pin">
+  <p class="sc3-kick"><span data-en="The transformation">التحول</span></p>
+  <h2 class="sc3-title"><span data-en="From an ordinary photo to a campaign.">من صورة عادية… لحملة.</span></h2>
+  <div class="sc3-stage">
+   <div class="sc3-frame">
+    <canvas class="sc3-gl" width="738" height="1100" aria-hidden="true"></canvas>
+    <div class="sc3-cssfb" aria-hidden="true">
+     <img class="sc3-fb-a" src="site/images/before-shoes.webp" alt="" width="820" height="1025" loading="lazy" decoding="async">
+     <img class="sc3-fb-b" src="site/images/after-shoes.webp" alt="" width="738" height="1100" loading="lazy" decoding="async">
+    </div>
+    <span class="sc3-tag sc3-tag-before"><span data-en="Before">قبل</span></span>
+    <span class="sc3-tag sc3-tag-after"><span data-en="After">بعد</span></span>
+   </div>
+   <p class="sc3-pairname"><span class="sc3-pn-1" data-en="Shoes — ELIO Concept Project">أحذية — ELIO Concept Project</span><span class="sc3-pn-2" data-en="Skincare — ELIO Concept Project">عناية بالبشرة — ELIO Concept Project</span></p>
+  </div>
+  <div class="sc3-flash" aria-hidden="true"></div>
  </div>
 </section>
 
@@ -2426,6 +2476,149 @@ try{
     if(window.ScrollTrigger)ScrollTrigger.refresh();
   }).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
 }catch(e){}
+})();
+</script>
+
+<script id="v43-scene3-js">
+/* ELIO v43 — Scene 03: raw-WebGL transformation wipe (no new dependency).
+   One context, render-on-scroll only while the pin is active.
+   Fallback: CSS clip-path wipe (.sc3-nogl). Reduced motion: static after state. */
+(function(){
+'use strict';
+var sc3=document.getElementById('transform');
+if(!sc3)return;
+var RM=false;
+try{RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+if(RM){sc3.classList.add('sc3-static');return;}
+
+var PAIRS=[
+ {a:'site/images/before-shoes.webp',b:'site/images/after-shoes.webp'},
+ {a:'site/images/before-skincare.webp',b:'site/images/after-skincare.webp'}
+];
+var canvas=sc3.querySelector('.sc3-gl');
+var gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'})||canvas.getContext('experimental-webgl');
+if(!gl||!window.gsap||!window.ScrollTrigger){sc3.classList.add('sc3-nogl');cssFallback();return;}
+
+var VERT='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;vUv.y=1.-vUv.y;gl_Position=vec4(p,0.,1.);}';
+var FRAG=[
+'precision mediump float;varying vec2 vUv;',
+'uniform sampler2D uA;uniform sampler2D uB;uniform float uT;uniform float uAsp;uniform float uAspA;uniform float uAspB;',
+'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);',
+' return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}',
+'vec2 cover(vec2 uv,float asp,float img){float c=asp/img;',
+' if(c>1.){uv.y=(uv.y-.5)/c+.5;}else{uv.x=(uv.x-.5)*c+.5;}return uv;}',
+'void main(){',
+' float d=(vUv.x+(1.-vUv.y))*.5;',
+' float n=noise(vUv*7.)*.07;',
+' float edge=uT*1.25-.125;',
+' float x=d+n;',
+' float m=1.-smoothstep(edge-.09,edge+.09,x);',
+' vec2 uva=cover(vUv,uAsp,uAspA);',
+' vec2 uvb=cover((vUv-.5)*(1.-.05*(1.-m))+.5,uAsp,uAspB);',
+' vec4 ca=texture2D(uA,uva);',
+' vec4 cb=texture2D(uB,uvb);',
+' ca.rgb=mix(ca.rgb,vec3(dot(ca.rgb,vec3(.299,.587,.114))),.35*(1.-uT));',
+' float glow=smoothstep(.14,0.,abs(x-edge))*sin(3.14159*clamp(uT,0.,1.));',
+' vec3 col=mix(ca.rgb,cb.rgb,m);',
+' col+=vec3(1.,.478,0.)*glow*.85;',
+' col*=1.-.12*smoothstep(.5,1.,length(vUv-.5));',
+' gl_FragColor=vec4(col,1.);}'].join('\n');
+
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+ if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){return null}return o}
+var vs=sh(gl.VERTEX_SHADER,VERT),fs=sh(gl.FRAGMENT_SHADER,FRAG);
+if(!vs||!fs){sc3.classList.add('sc3-nogl');cssFallback();return;}
+var prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){sc3.classList.add('sc3-nogl');cssFallback();return;}
+gl.useProgram(prog);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+var U={};['uA','uB','uT','uAsp','uAspA','uAspB'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+gl.uniform1i(U.uA,0);gl.uniform1i(U.uB,1);
+
+var texs=[[null,null],[null,null]];
+var asp=[[1,1],[1,1]];
+function mkTex(unit){gl.activeTexture(gl.TEXTURE0+unit);var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([24,20,16]));return t}
+texs[0][0]=mkTex(0);texs[0][1]=mkTex(1);texs[1][0]=mkTex(0);texs[1][1]=mkTex(1);
+
+var loaded=0,loadStarted=false;
+function loadAll(){
+ if(loadStarted)return;loadStarted=true;
+ PAIRS.forEach(function(pr,pi){
+  ['a','b'].forEach(function(k,ki){
+   var im=new Image();im.decoding='async';
+   im.onload=function(){
+    gl.activeTexture(gl.TEXTURE0+ki);gl.bindTexture(gl.TEXTURE_2D,texs[pi][ki]);
+    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)}catch(e){}
+    asp[pi][ki]=im.naturalWidth/im.naturalHeight;loaded++;render();
+   };
+   im.src=pr[k];
+  });
+ });
+}
+
+var pair=0,tCur=0,tGoal=0,raf=0,active=false;
+function render(){
+ var aspC=canvas.width/canvas.height;
+ gl.uniform1f(U.uAsp,aspC);
+ gl.uniform1f(U.uAspA,asp[pair][0]);
+ gl.uniform1f(U.uAspB,asp[pair][1]);
+ gl.uniform1f(U.uT,tCur);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texs[pair][0]);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texs[pair][1]);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function loop(){
+ raf=0;
+ tCur+=(tGoal-tCur)*.22;
+ if(Math.abs(tGoal-tCur)<.001)tCur=tGoal;
+ render();
+ if(active&&tCur!==tGoal)raf=requestAnimationFrame(loop);
+}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+
+/* CSS fallback driver: moves --p on the frame */
+function cssFallback(){
+ var frame=sc3.querySelector('.sc3-frame');
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.to(frame,{'--p':1,ease:'none',scrollTrigger:{trigger:sc3,start:'top top',end:'+=220%',scrub:.6,pin:sc3.querySelector('.sc3-pin'),anticipatePin:1}});
+}
+
+/* Scroll driver: 0→1 pair one, flash swap, 0→1 pair two. */
+gsap.registerPlugin(ScrollTrigger);
+var pn1=sc3.querySelector('.sc3-pn-1'),pn2=sc3.querySelector('.sc3-pn-2');
+var tagB=sc3.querySelector('.sc3-tag-before'),tagA=sc3.querySelector('.sc3-tag-after');
+var tl=gsap.timeline({ease:'none',scrollTrigger:{
+ trigger:sc3,start:'top top',end:'+=260%',scrub:.6,
+ pin:sc3.querySelector('.sc3-pin'),anticipatePin:1,
+ onEnter:loadAll,onEnterBack:loadAll,
+ onToggle:function(s){active=s.isActive;if(active)kick();}
+}});
+
+var drive={v:0},drive2={v:0},curPair=0;
+tl.fromTo(sc3.querySelector('.sc3-kick'),{opacity:0,y:16},{opacity:1,y:0,duration:.4},0)
+  .fromTo(sc3.querySelector('.sc3-title'),{opacity:0,y:20},{opacity:1,y:0,duration:.5},.1)
+  .fromTo(sc3.querySelector('.sc3-frame'),{opacity:0,scale:.94,y:24},{opacity:1,scale:1,y:0,duration:.6},.2)
+  .to(drive,{v:1,duration:3,ease:'power1.inOut'},1.0)
+  .to(sc3.querySelector('.sc3-flash'),{opacity:1,duration:.2,ease:'power2.in'},4.1)
+  .to(sc3.querySelector('.sc3-flash'),{opacity:0,duration:.4,ease:'power2.out'},4.36)
+  .to(drive2,{v:1,duration:3,ease:'power1.inOut'},4.8)
+  .to({},{duration:.6});
+tl.eventCallback('onUpdate',function(){
+  var t=tl.time();
+  var p=t<4.32?0:1;
+  if(p!==curPair){curPair=p;pair=p;tCur=0;tGoal=0;
+    pn1.style.opacity=p?0:1;pn2.style.opacity=p?1:0;}
+  tGoal=p?drive2.v:drive.v;
+  tagA.style.opacity=tGoal>.6?1:.35;
+  tagB.style.opacity=tGoal>.85?.25:1;
+  kick();
+});
 })();
 </script>
 

@@ -789,6 +789,22 @@ html[lang=ar] .v41trk{letter-spacing:0;font-size:clamp(2.2rem,11vw,6rem);line-he
 .sc8-mark{position:relative;margin:clamp(40px,7vh,72px) auto 0;font-size:clamp(64px,17vw,220px);font-weight:800;letter-spacing:.14em;line-height:1;color:rgba(227,214,197,.07);user-select:none;pointer-events:none}
 @media (max-width:820px){.sc8{padding:clamp(52px,9vh,90px) 16px clamp(44px,8vh,80px)}.sc8-btn{flex:1 1 100%}}
 </style>
+<style id="v43-lite">
+html.lite .sc2-shot,html.lite .sc3-frame,html.lite .sc4-card,html.lite .sc5-it,html.lite .sc6-hero,html.lite .sc7-frame{box-shadow:0 8px 22px rgba(0,0,0,.42)}
+html.lite .sc4-card{will-change:auto}
+html.lite .sc3-tag{backdrop-filter:none;-webkit-backdrop-filter:none}
+html.lite .sc6::before,html.lite .sc8::before{opacity:.55}
+html.lite .sc5-native .sc5-pin{min-height:0;padding:clamp(34px,5vh,52px) 0 clamp(18px,3vh,28px)}
+html.lite .sc5-native .sc5-vp{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.lite .sc5-native .sc5-vp::-webkit-scrollbar{display:none}
+html.lite .sc5-native .sc5-vp{direction:ltr}
+html.lite .sc5-native .sc5-track{transform:none!important;padding:0 16px;gap:14px;width:max-content}
+html.lite .sc5-native .sc5-it{scroll-snap-align:center}
+html.lite .sc5-native .sc5-it img{transform:none!important}
+html.lite .sc7-frame,html.lite .sc6-hero{border-radius:12px}
+html.gl-off .sc3-gl{display:none}
+html.gl-off .sc3-cssfb{display:block}
+</style>
 </head>
 <body><div id="ld15" aria-hidden="true"><div class="cu t"></div><div class="cu b"></div><div class="ld-r a"></div><div class="ld-r b"></div><div class="lg"></div><div class="ld-st">STUDIO</div><div class="ld-tg">AI Product &amp; Fashion Photography</div></div>
 
@@ -3122,6 +3138,38 @@ tl.from(lines,{yPercent:110,duration:.9,ease:'power3.out',stagger:.12})
   .from(sc8.querySelectorAll('.sc8-kick,.sc8-sub,.sc8-cta'),{opacity:0,y:16,duration:.7,ease:'power2.out',stagger:.1},'-=.4')
   .from(sc8.querySelector('.sc8-mark'),{opacity:0,y:40,duration:1,ease:'power2.out'},'-=.5');
 gsap.to(sc8.querySelector('.sc8-mark'),{yPercent:-12,ease:'none',scrollTrigger:{trigger:sc8,start:'top bottom',end:'bottom top',scrub:.6}});
+})();
+</script>
+<script id="v43-lite-js">
+/* ELIO v43 — device tiering: mark light devices, and downgrade at runtime if scrolling is not smooth. */
+(function(){
+'use strict';
+var d=document.documentElement;
+function apply(){try{(window.__elioLite||[]).forEach(function(f){try{f()}catch(e){}})}catch(e){}}
+window.__elioLiteApply=apply;
+window.__elioFps=0;
+var sampled=false;
+function sample(){
+  if(sampled)return;sampled=true;
+  var f=[],last=performance.now(),n=0;
+  function tick(t){f.push(t-last);last=t;if(++n<100)requestAnimationFrame(tick);else done()}
+  requestAnimationFrame(tick);
+  function done(){
+    var good=f.filter(function(x){return x>0&&x<500});
+    if(!good.length)return;
+    var avg=good.reduce(function(a,b){return a+b},0)/good.length;
+    window.__elioFps=+(1000/avg).toFixed(1);
+    if(window.__elioFps<45){d.classList.add('lite');apply()}
+    if(window.__elioFps<28){d.classList.add('gl-off');apply()}
+  }
+}
+var started=false;
+function arm(){
+  if(started)return;started=true;
+  setTimeout(sample,900);
+}
+window.addEventListener('scroll',arm,{passive:true,once:true});
+setTimeout(arm,6000);
 })();
 </script>
 </body>

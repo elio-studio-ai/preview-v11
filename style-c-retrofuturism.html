@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELIO Studio — اتجاه C · مستقبل رجعي (preview)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Readex+Pro:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F1F1; --ink:#141414; --grey:#C5C7C9; --acid:#E6FA43;
+  --mono:'Space Mono',ui-monospace,monospace;
+  --ar:'Readex Pro','Space Mono',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:15px;line-height:1.6}
+html[lang="ar"] body{font-family:var(--ar)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+.dirmark{position:fixed;inset-inline-end:0;inset-block-end:0;z-index:60;background:var(--acid);color:var(--ink);
+  font-size:10.5px;letter-spacing:.12em;padding:7px 13px;border:1px solid var(--ink)}
+.hdr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;
+  padding:14px clamp(16px,3.4vw,44px);border-bottom:1px solid var(--ink);background:var(--paper)}
+.brand .mark{width:clamp(64px,7vw,88px);color:var(--ink)}
+.nav{display:flex;gap:clamp(12px,2.2vw,30px);justify-content:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.nav a{padding:3px 6px;border:1px solid transparent}
+.nav a:hover{border-color:var(--ink);background:var(--acid)}
+.lang{font:inherit;font-size:11px;letter-spacing:.1em;background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+  padding:7px 12px;cursor:pointer}
+.lang:hover{background:var(--acid);color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:0;border-bottom:1px solid var(--ink);position:relative}
+.hero-copy{padding:clamp(24px,3.6vw,52px) clamp(16px,3.4vw,44px) clamp(26px,3.6vw,52px);border-inline-end:1px solid var(--ink)}
+.eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 clamp(14px,2vw,26px);color:#4a4a4a}
+.eyebrow b{background:var(--acid);padding:2px 6px;color:var(--ink)}
+.display{font-family:var(--mono);font-size:clamp(34px,5.2vw,78px);line-height:1.02;letter-spacing:-.03em;text-transform:uppercase}
+html[lang="ar"] .display{font-family:var(--ar);font-weight:600;text-transform:none;letter-spacing:0;line-height:1.32;font-size:clamp(30px,4.4vw,68px)}
+.display .hl{background:var(--acid);padding:0 .08em}
+.lede{max-width:44ch;margin:clamp(14px,2vw,24px) 0 0;font-size:clamp(14px,1.05vw,16px);color:#333}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,2.4vw,30px)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  padding:14px 24px;border:1px solid var(--ink);transition:.18s}
+.btn:hover{background:var(--acid);color:var(--ink)}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.hero-fig{margin:0;position:relative;background:var(--grey);border-inline-start:1px solid var(--ink)}
+.hero-fig img{width:100%;height:100%;min-height:clamp(320px,38vw,560px);object-fit:cover;filter:contrast(1.02)}
+.hero-fig .tag{position:absolute;inset-block-start:0;inset-inline-start:0;background:var(--acid);color:var(--ink);
+  font-size:10px;letter-spacing:.14em;padding:7px 11px;border-inline-end:1px solid var(--ink);border-block-end:1px solid var(--ink)}
+.hero-fig figcaption{position:absolute;inset-block-end:0;inset-inline:0;background:var(--paper);border-block-start:1px solid var(--ink);
+  padding:9px 12px;font-size:10.5px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:10px;text-transform:uppercase}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ink)}
+.spec div{padding:12px clamp(12px,2vw,22px);border-inline-end:1px solid var(--ink);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.spec div:last-child{border-inline-end:0}
+.spec span{display:block;color:#6a6a6a;margin-bottom:4px}
+.spec b{font-weight:700}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:clamp(28px,4vw,58px) clamp(16px,3.4vw,44px) clamp(14px,2vw,24px)}
+.sec-head h2{font-size:clamp(24px,3.4vw,48px);line-height:1.06;letter-spacing:-.02em;text-transform:uppercase}
+html[lang="ar"] .sec-head h2{font-family:var(--ar);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(22px,2.8vw,40px)}
+.sec-head .meta{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;margin:0;color:#4a4a4a}
+.grid{list-style:none;margin:0;padding:0 clamp(16px,3.4vw,44px);
+  display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);border-block-end:0}
+.card{border-inline-end:1px solid var(--ink);border-block-end:1px solid var(--ink);padding:0}
+.card:nth-child(4n){border-inline-end:0}
+.card .ph{overflow:hidden;background:var(--grey);border-block-end:1px solid var(--ink)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:filter .3s}
+.card:hover img{filter:contrast(1.08) saturate(1.05)}
+.card figcaption{padding:10px 12px 12px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:11px;letter-spacing:.06em}
+.card .idx{color:#5a5a5a}
+.card .ttl{font-weight:700}
+.card .cat{grid-column:2;color:#5a5a5a;font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.note{padding:14px clamp(16px,3.4vw,44px) 0;margin:0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a5a}
+.process{padding-bottom:clamp(18px,2.6vw,34px)}
+.steps{list-style:none;margin:0;padding:0 clamp(16px,3.4vw,44px);display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink)}
+.steps li{padding:clamp(16px,2vw,26px);border-inline-end:1px dashed var(--ink);position:relative}
+.steps li:last-child{border-inline-end:0}
+.steps .num{display:inline-block;font-size:11px;letter-spacing:.16em;background:var(--acid);padding:3px 8px;margin-bottom:12px}
+.steps h3{font-size:clamp(16px,1.4vw,19px);margin-bottom:6px}
+.steps p{margin:0;font-size:13.5px;color:#3a3a3a;max-width:30ch}
+.services{padding-bottom:clamp(26px,3.6vw,52px)}
+.servs{list-style:none;margin:0;padding:0 clamp(16px,3.4vw,44px);counter-reset:s}
+.servs li{display:grid;grid-template-columns:64px 1fr 1fr;gap:clamp(10px,2.6vw,34px);align-items:baseline;
+  padding:clamp(14px,1.8vw,22px) 0;border-block-start:1px solid var(--ink)}
+.servs li:last-child{border-block-end:1px solid var(--ink)}
+.servs li::before{counter-increment:s;content:"S" counter(s,decimal-leading-zero);font-size:10.5px;letter-spacing:.14em;color:#5a5a5a}
+.servs h3{font-size:clamp(17px,1.8vw,24px);line-height:1.3}
+.servs p{margin:0;font-size:13.5px;color:#3a3a3a;max-width:40ch}
+.cta{background:var(--acid);color:var(--ink);padding:clamp(40px,6vw,96px) clamp(16px,3.4vw,44px);border-block:1px solid var(--ink)}
+.cta h2{font-size:clamp(28px,5vw,76px);line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;max-width:18ch}
+html[lang="ar"] .cta h2{font-family:var(--ar);font-weight:600;text-transform:none;letter-spacing:0;line-height:1.32;font-size:clamp(24px,3.6vw,58px)}
+.cta p{margin:16px 0 26px;max-width:44ch;font-size:clamp(14px,1.1vw,16px)}
+.cta .btn{background:var(--ink);color:var(--acid)}
+.cta .btn:hover{background:var(--paper);color:var(--ink)}
+.foot{background:var(--ink);color:var(--paper);padding:clamp(26px,3.4vw,44px) clamp(16px,3.4vw,44px);
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand .mark{width:64px;color:var(--acid)}
+.foot-brand span{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.foot-links{display:flex;flex-direction:column;gap:6px;font-size:11.5px;text-align:end}
+.foot-links a:hover{color:var(--acid)}
+.copy{grid-column:1/-1;margin:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8d8d8d}
+@media (max-width:940px){
+  .hero{grid-template-columns:1fr}
+  .hero-copy{border-inline-end:0;border-block-end:1px solid var(--ink)}
+  .hero-fig img{min-height:0;aspect-ratio:4/5}
+  .spec{grid-template-columns:1fr 1fr}
+  .spec div:nth-child(2n){border-inline-end:0}
+  .spec div:nth-child(-n+2){border-block-end:1px solid var(--ink)}
+  .grid{grid-template-columns:1fr 1fr}
+  .card:nth-child(4n){border-inline-end:1px solid var(--ink)}
+  .card:nth-child(2n){border-inline-end:0}
+  .steps{grid-template-columns:1fr}
+  .steps li{border-inline-end:0;border-block-end:1px dashed var(--ink)}
+  .steps li:last-child{border-block-end:0}
+  .servs li{grid-template-columns:1fr;gap:4px}
+  .servs li::before{margin-bottom:4px}
+  .foot{grid-template-columns:1fr}
+  .foot-links{text-align:start}
+}
+@media (max-width:520px){
+  .nav{display:none}
+  .hdr{grid-template-columns:1fr auto;gap:12px}
+  .card figcaption{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div class="dirmark">اتجاه C · مستقبل رجعي</div>
+<header class="hdr">
+  <a class="brand" href="#top" aria-label="ELIO Studio"><svg class="mark" viewBox="80 525 1062 220" role="img" aria-label="ELIO"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M107 552H237M107 627.5H225M107 705.5H237"/><path d="M420 548V682Q420 708 446 708H561"/><path d="M765 548V709"/><ellipse cx="1026" cy="634" rx="94" ry="91"/></g></svg></a>
+  <nav class="nav"><a href="#work" data-en="Work">الأعمال</a><a href="#process" data-en="Method">الطريقة</a><a href="#services" data-en="Services">الخدمات</a><a href="#contact" data-en="Contact">تواصل</a></nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
+</header>
+<main>
+<section class="hero" id="top">
+  
+  <div class="hero-copy">
+  <p class="eyebrow" data-en="ELIO Studio · Cairo · 2026">ELIO Studio · القاهرة · ٢٠٢٦</p>
+  <h1 class="display" data-en="From a product shot<br>to a full campaign">من صورة المنتج<br>إلى حملة كاملة</h1>
+  <p class="lede" data-en="AI photography and creative visual production for products and fashion. The product's design stays exactly as it is; the image is built around it.">تصوير وإنتاج بصري إبداعي بالذكاء الاصطناعي للمنتجات والأزياء. تصميم المنتج زي ما هو، والصورة بتتبني حواليه.</p>
+  <div class="actions">
+    <a class="btn" href="#work" data-en="See the work">شاهد الأعمال</a>
+    <a class="btn ghost" href="#contact" data-en="Get in touch">تواصل معنا</a>
+  </div>
+  </div>
+  <figure class="hero-fig">
+    <span class="tag">FIG. 01 — DRESS</span>
+    <img src="site/images/g-gold.webp" alt="فستان سهرة ذهبي — مشروع ELIO Concept" width="800" height="1071">
+    <figcaption><span data-en="Evening dress">فستان سهرة ذهبي</span><span>ELIO Concept Project</span></figcaption>
+  </figure>
+</section>
+<div class="spec"><div><span>STUDIO</span><b>ELIO</b></div><div><span>LOCATION</span><b>القاهرة، مصر</b></div><div><span>FIELD</span><b>تصوير منتجات وأزياء</b></div><div><span>WORKS</span><b>ELIO Concept Projects</b></div></div>
+
+<section class="work" id="work">
+  <div class="sec-head">
+    <h2 data-en="Selected work">مختارات من الأعمال</h2>
+    <p class="meta" data-en="08 projects · ELIO Concept Projects">٠٨ مشاريع · ELIO Concept Projects</p>
+  </div>
+  <ul class="grid">
+<li class="card"><figure><div class="ph"><img src="img15/i/a650160b1c.webp" alt="لوفر أسود — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">01</span><span class="ttl" data-en="Black loafer">لوفر أسود</span><span class="cat" data-en="Footwear">أحذية</span></figcaption></figure></li>
+<li class="card"><figure><div class="ph"><img src="img15/i/de1f62651e.webp" alt="شنطة بورجوندي — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">02</span><span class="ttl" data-en="Burgundy bag">شنطة بورجوندي</span><span class="cat" data-en="Bags">شنط</span></figcaption></figure></li>
+<li class="card"><figure><div class="ph"><img src="img15/i/7208b65b2e.webp" alt="نظارات — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">03</span><span class="ttl" data-en="Eyewear">نظارات</span><span class="cat" data-en="Accessories">إكسسوارات</span></figcaption></figure></li>
+<li class="card"><figure><div class="ph"><img src="img15/i/19b80f4b67.webp" alt="حذاء رياضي أحمر — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">04</span><span class="ttl" data-en="Red sneaker">حذاء رياضي أحمر</span><span class="cat" data-en="Footwear">أحذية</span></figcaption></figure></li>
+<li class="card"><figure><div class="ph"><img src="img15/i/416c63a30c.webp" alt="حملة عناية بالبشرة — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">05</span><span class="ttl" data-en="Skincare campaign">حملة عناية بالبشرة</span><span class="cat" data-en="Beauty">عناية</span></figcaption></figure></li>
+<li class="card"><figure><div class="ph"><img src="img15/i/6c181d6388.webp" alt="عطر — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">06</span><span class="ttl" data-en="Fragrance">عطر</span><span class="cat" data-en="Perfume">عطور</span></figcaption></figure></li>
+<li class="card"><figure><div class="ph"><img src="img15/i/b88ee2029e.webp" alt="شنطة جلد ثعبان — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">07</span><span class="ttl" data-en="Snakeskin bag">شنطة جلد ثعبان</span><span class="cat" data-en="Bags">شنط</span></figcaption></figure></li>
+<li class="card"><figure><div class="ph"><img src="img15/i/dc5d79743a.webp" alt="كعب أبيض — ELIO Concept Project" loading="lazy" width="349" height="520"></div><figcaption><span class="idx">08</span><span class="ttl" data-en="White heel">كعب أبيض</span><span class="cat" data-en="Footwear">أحذية</span></figcaption></figure></li>
+  </ul>
+  <p class="note" data-en="Independent concepts produced by ELIO Studio, not client work.">مشاريع مستقلة من إنتاج ELIO Studio، مش شغل لعملاء.</p>
+</section>
+
+<section class="process" id="process">
+  <div class="sec-head"><h2 data-en="Method">الطريقة</h2></div>
+  <ol class="steps">
+<li><span class="num">01</span><h3 data-en="Send the product">ابعت المنتج</h3><p data-en="Share product shots and any references.">شاركنا صور المنتج وأي مراجع عندك.</p></li>
+<li><span class="num">02</span><h3 data-en="Set the direction">نحدد الاتجاه</h3><p data-en="We choose the idea, style and scene.">نختار الفكرة والستايل والمشهد المناسب.</p></li>
+<li><span class="num">03</span><h3 data-en="We produce">ننتج الصور</h3><p data-en="We shoot, retouch and deliver.">ننفّذ ونسلّم الصور حسب الاتجاه المتفق عليه.</p></li>
+  </ol>
+</section>
+
+<section class="services" id="services">
+  <div class="sec-head"><h2 data-en="Services">الخدمات</h2></div>
+  <ul class="servs">
+<li><h3 data-en="Product & e-commerce">تصوير المنتجات والتجارة الإلكترونية</h3><p data-en="Catalogue and store imagery.">صور منتجات للمتاجر والكتالوجات.</p></li>
+<li><h3 data-en="Fashion & campaigns">تصوير الأزياء والحملات</h3><p data-en="Commercial or editorial fashion work.">صور أزياء وحملات بإحساس تجاري أو تحريري.</p></li>
+<li><h3 data-en="Creative direction">التوجيه الإبداعي والإنتاج البصري</h3><p data-en="From the idea to the finished scene.">من الفكرة والستايل لحد تنفيذ المشهد.</p></li>
+  </ul>
+</section>
+
+<section class="cta" id="contact">
+  <h2 data-en="Got a product? Let's talk.">عندك منتج؟ خلّينا نتكلم.</h2>
+  <p data-en="Tell me what you make and I'll show you what it could look like.">قولّي بتصنع إيه، وأنا أوريك شكله ممكن يبقى عامل إزاي.</p>
+  <a class="btn" href="https://wa.me/201042144551" data-en="Message on WhatsApp">اتكلم على واتساب</a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><svg class="mark" viewBox="80 525 1062 220" role="img" aria-label="ELIO"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M107 552H237M107 627.5H225M107 705.5H237"/><path d="M420 548V682Q420 708 446 708H561"/><path d="M765 548V709"/><ellipse cx="1026" cy="634" rx="94" ry="91"/></g></svg><span>ELIO Studio</span></div>
+  <div class="foot-links">
+    <a href="mailto:elioo.studio@gmail.com">elioo.studio@gmail.com</a>
+    <a href="https://wa.me/201042144551">+20 10 42144551</a>
+  </div>
+  <p class="copy" data-en="© 2026 · AI Photography &amp; Creative Visual Production · Cairo, Egypt">© ٢٠٢٦ · تصوير وإنتاج بصري إبداعي · القاهرة، مصر</p>
+</footer>
+<script>
+(function(){
+  var btn=document.getElementById('lang'), ar=true;
+  btn.addEventListener('click', function(){
+    ar=!ar;
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir  = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if(ar){ if(el.dataset.ar!==undefined){ el.innerHTML = el.dataset.ar; } }
+      else { el.dataset.ar = el.innerHTML; el.innerHTML = el.dataset.en; }
+    });
+    btn.textContent = ar ? 'EN' : 'ع';
+  });
+  function measure(){
+    var h=document.body.scrollHeight;
+    document.documentElement.setAttribute('data-h', h);
+    document.title='H'+h;
+  }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(measure,80);});}
+  setTimeout(measure,400);
+  setTimeout(measure,1200);
+})();
+</script>
+</body>
+</html>

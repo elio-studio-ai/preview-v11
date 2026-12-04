@@ -142,7 +142,7 @@ var ok=!reduced&&typeof gsap!=='undefined';
 var intro=document.getElementById('intro');
 if(!ok){if(intro)intro.remove();return}
 gsap.registerPlugin(ScrollTrigger);
-function wrapWords(el){
+function wrapWords(el){return;
 var nodes=[].slice.call(el.childNodes);
 nodes.forEach(function(n){
 if(n.nodeType===3){
@@ -177,9 +177,8 @@ tl.to(cnt,{v:100,duration:1,ease:'power2.inOut',onUpdate:function(){lc.textConte
 }
 /* section titles: per-word rise on scroll */
 document.querySelectorAll('section h2').forEach(function(h){
-if(!h.dataset.wrapped){wrapWords(h);h.dataset.wrapped='1'}
-var ws=h.querySelectorAll('.wrd');
-if(ws.length)gsap.fromTo(ws,{yPercent:112,rotate:3},{yPercent:0,rotate:0,duration:.9,stagger:.05,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+if(h.dataset.wrapped)return;h.dataset.wrapped='1';
+gsap.fromTo(h,{opacity:0,y:16},{opacity:1,y:0,duration:.7,ease:'power2.out',immediateRender:false,scrollTrigger:{trigger:h,start:'top 92%',once:true}});
 });
 /* work-card media: gentle de-zoom on entrance */
 gsap.utils.toArray('.cdc .cdm img.shot1').forEach(function(img){
@@ -295,7 +294,7 @@ var SH=(function(a){var R=window.ELRND||Math.random;for(var i=a.length-1;i>0;i--
 ['img15/h/gold.webp','موديل بفستان ذهبي لامع، مشروع ELIO Concept','Model in a sparkling gold gown, ELIO Concept project'],
 ['img15/h/t455.webp','موديل بفستان سهرة أسود في قاعة فخمة، مشروع ELIO Concept','Model in a black evening gown in a grand hall, ELIO Concept project'],
 ['img15/h/t436.webp','موديل بجينز وسيارة كلاسيك، مشروع ELIO Concept','Model in denim next to a classic car, ELIO Concept project'],
-['img15/h/t300.webp','موديل بشنطة برتقالية، مشروع ELIO Concept','Model with an orange bag, ELIO Concept project']]);
+['img15/h/t300.webp','إطلالة بشنطة برتقالي، مشروع ELIO Concept','Orange bag outfit, ELIO Concept project']]);
 var ready=false,shot=0,hp=0,words=[];
 /* ---------- glitch strip swap (ref: Palace glitch transition) ---------- */
 function setImg(img,src,alt){
@@ -314,7 +313,7 @@ function setImg(img,src,alt){
  pre.complete?go():(pre.onload=go);
 }
 /* ---------- headline words ---------- */
-function wrapWords(el){
+function wrapWords(el){return;
  [].slice.call(el.childNodes).forEach(function(n){
   if(n.nodeType===3){var f=document.createDocumentFragment();
    n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
@@ -322,7 +321,7 @@ function wrapWords(el){
    el.replaceChild(f,n)}else if(n.nodeType===1&&!n.classList.contains('wln')){wrapWords(n)}});
 }
 var h1Busy=false;
-function prepH1(){
+function prepH1(){return;
  if(h1Busy)return;h1Busy=true;
  if(!$('.wrd',h1)){wrapWords(h1);var all=$$('.wln',h1);all.forEach(function(o,i){if(i&&/^[.,\u060C!?\u061F:;\u2026]+$/.test(o.textContent)){$('.wrd',all[i-1]).textContent+=o.textContent;o.remove()}})}
  words=$$('.wrd',h1);

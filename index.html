@@ -40,6 +40,15 @@ h1 em{font-style:normal;color:#B4442A}
 footer{border-top:1px solid rgba(17,17,16,.16);padding:clamp(22px,3vw,34px) 0 clamp(30px,4vw,46px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#6C675D}
 footer span{white-space:nowrap}
 
+.dirgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,30px);margin-top:clamp(22px,3vw,36px)}
+@media(max-width:860px){.dirgrid{grid-template-columns:1fr}}
+.dirblock{border-top:1px solid rgba(17,17,16,.14);padding-top:clamp(12px,1.6vw,18px)}
+.db-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.db-name{font-size:clamp(15px,1.5vw,19px);font-weight:600;letter-spacing:.01em}
+.sw{direction:rtl;text-align:right;font-family:"Alexandria",sans-serif;font-size:clamp(12.5px,1.25vw,14px);line-height:1.85;color:#2E2B26;margin:0 0 5px}
+.sw b{color:#B4442A}
+.honesty{margin:clamp(14px,1.8vw,20px) 0 0;direction:rtl;text-align:right;font-family:"Alexandria",sans-serif;font-size:12.5px;line-height:1.85;color:#6C675D}
+
 .eval{margin:clamp(26px,3.6vw,48px) 0 0;padding:clamp(26px,3.6vw,48px) 0 clamp(20px,2.6vw,32px);border-top:1px solid rgba(17,17,16,.16)}
 .eval-top{display:flex;align-items:baseline;gap:clamp(10px,1.4vw,16px);flex-wrap:wrap;margin-bottom:clamp(6px,1vw,10px)}
 .eval h2{font-family:"Alexandria",sans-serif;font-weight:600;font-size:clamp(24px,3vw,40px);line-height:1.2;margin:0;letter-spacing:0}
@@ -122,65 +131,99 @@ footer span{white-space:nowrap}
     </div>
   <div class="crit">
     <div class="crit-row">
-      <h3><span lang="ar">الفخامة</span> <span class="en">Premium perception</span></h3>
-      <span class="weight">25%</span>
+      <h3><span lang="ar">الجودة الفنية والبصرية</span> <span class="en">Artistic &amp; Visual Quality</span></h3>
+      <span class="weight">20%</span>
       <div class="scores"><span class="s"><i>A</i><b>4.0</b></span><span class="s"><i>B</i><b>5.0</b></span><span class="s"><i>C</i><b>4.0</b></span><span class="s"><i>D</i><b>4.5</b></span></div>
     </div>
-    <p class="why">B is the only one that reads like a house that already has clients.</p>
   </div>
   <div class="crit">
     <div class="crit-row">
-      <h3><span lang="ar">ملاءمة الأزياء والمنتجات</span> <span class="en">Fashion and product fit</span></h3>
-      <span class="weight">25%</span>
-      <div class="scores"><span class="s"><i>A</i><b>4.0</b></span><span class="s"><i>B</i><b>5.0</b></span><span class="s"><i>C</i><b>4.0</b></span><span class="s"><i>D</i><b>3.5</b></span></div>
+      <h3><span lang="ar">التميّز والأصالة</span> <span class="en">Distinctiveness</span></h3>
+      <span class="weight">20%</span>
+      <div class="scores"><span class="s"><i>A</i><b>3.5</b></span><span class="s"><i>B</i><b>4.5</b></span><span class="s"><i>C</i><b>5.0</b></span><span class="s"><i>D</i><b>3.5</b></span></div>
     </div>
-    <p class="why">B frames a bag like a lookbook page; D keeps the product at arm&rsquo;s length.</p>
   </div>
   <div class="crit">
     <div class="crit-row">
-      <h3><span lang="ar">التميّز</span> <span class="en">Distinctiveness</span></h3>
+      <h3><span lang="ar">التوافق مع تصوير ELIO</span> <span class="en">Compatibility with ELIO Photography</span></h3>
       <span class="weight">15%</span>
-      <div class="scores"><span class="s"><i>A</i><b>3.5</b></span><span class="s"><i>B</i><b>4.5</b></span><span class="s"><i>C</i><b>4.5</b></span><span class="s"><i>D</i><b>4.0</b></span></div>
+      <div class="scores"><span class="s"><i>A</i><b>4.5</b></span><span class="s"><i>B</i><b>5.0</b></span><span class="s"><i>C</i><b>4.0</b></span><span class="s"><i>D</i><b>4.0</b></span></div>
     </div>
-    <p class="why">A is the most familiar of the four; C is the least like anything a competitor has.</p>
   </div>
   <div class="crit">
     <div class="crit-row">
-      <h3><span lang="ar">عمق النظام</span> <span class="en">System depth</span></h3>
-      <span class="weight">15%</span>
-      <div class="scores"><span class="s"><i>A</i><b>4.0</b></span><span class="s"><i>B</i><b>4.0</b></span><span class="s"><i>C</i><b>5.0</b></span><span class="s"><i>D</i><b>3.5</b></span></div>
-    </div>
-    <p class="why">C carries twelve posts and a site without repeating itself; D runs out of moves first.</p>
-  </div>
-  <div class="crit">
-    <div class="crit-row">
-      <h3><span lang="ar">سهولة التنفيذ</span> <span class="en">Practicality</span></h3>
+      <h3><span lang="ar">التوافق مع الاسم والشعار</span> <span class="en">Name &amp; Logo Compatibility</span></h3>
       <span class="weight">10%</span>
-      <div class="scores"><span class="s"><i>A</i><b>4.5</b></span><span class="s"><i>B</i><b>3.5</b></span><span class="s"><i>C</i><b>4.0</b></span><span class="s"><i>D</i><b>3.5</b></span></div>
+      <div class="scores"><span class="s"><i>A</i><b>4.0</b></span><span class="s"><i>B</i><b>5.0</b></span><span class="s"><i>C</i><b>4.5</b></span><span class="s"><i>D</i><b>4.5</b></span></div>
     </div>
-    <p class="why">A is flat colour and one typeface, cheapest to produce weekly.</p>
   </div>
   <div class="crit">
     <div class="crit-row">
-      <h3><span lang="ar">قوة اللغتين</span> <span class="en">Bilingual strength</span></h3>
+      <h3><span lang="ar">سهولة التذكر</span> <span class="en">Memorability</span></h3>
       <span class="weight">10%</span>
-      <div class="scores"><span class="s"><i>A</i><b>4.0</b></span><span class="s"><i>B</i><b>5.0</b></span><span class="s"><i>C</i><b>4.5</b></span><span class="s"><i>D</i><b>4.0</b></span></div>
+      <div class="scores"><span class="s"><i>A</i><b>3.5</b></span><span class="s"><i>B</i><b>4.5</b></span><span class="s"><i>C</i><b>4.5</b></span><span class="s"><i>D</i><b>3.0</b></span></div>
     </div>
-    <p class="why">B&rsquo;s Amiri is the strongest Arabic of the four and pairs with Bodoni without a seam.</p>
   </div>
-<div class="totals">
+  <div class="crit">
+    <div class="crit-row">
+      <h3><span lang="ar">الفاعلية التجارية</span> <span class="en">Commercial Effectiveness</span></h3>
+      <span class="weight">10%</span>
+      <div class="scores"><span class="s"><i>A</i><b>4.5</b></span><span class="s"><i>B</i><b>4.5</b></span><span class="s"><i>C</i><b>3.5</b></span><span class="s"><i>D</i><b>3.0</b></span></div>
+    </div>
+  </div>
+  <div class="crit">
+    <div class="crit-row">
+      <h3><span lang="ar">المرونة والاستمرارية</span> <span class="en">Flexibility &amp; Longevity</span></h3>
+      <span class="weight">10%</span>
+      <div class="scores"><span class="s"><i>A</i><b>4.5</b></span><span class="s"><i>B</i><b>3.5</b></span><span class="s"><i>C</i><b>5.0</b></span><span class="s"><i>D</i><b>3.5</b></span></div>
+    </div>
+  </div>
+  <div class="crit">
+    <div class="crit-row">
+      <h3><span lang="ar">سهولة الاستخدام باللغتين</span> <span class="en">Bilingual Usability</span></h3>
+      <span class="weight">5%</span>
+      <div class="scores"><span class="s"><i>A</i><b>3.5</b></span><span class="s"><i>B</i><b>5.0</b></span><span class="s"><i>C</i><b>4.0</b></span><span class="s"><i>D</i><b>4.0</b></span></div>
+    </div>
+  </div>
+    <div class="totals">
       <div class="totals-head">
         <h3><span lang="ar">المجموع المرجّح</span> <span class="en">Weighted total</span></h3>
       </div>
-      <div class="scores totals-scores"><span class="s"><i>A</i><b>3.98</b></span><span class="s lead"><i>B</i><b>4.63</b></span><span class="s"><i>C</i><b>4.28</b></span><span class="s"><i>D</i><b>3.88</b></span></div>
+      <div class="scores totals-scores"><span class="s"><i>A</i><b>4.00</b></span><span class="s lead"><i>B</i><b>4.65</b></span><span class="s"><i>C</i><b>4.35</b></span><span class="s"><i>D</i><b>3.80</b></span></div>
+    </div>
+    <div class="dirgrid">
+    <div class="dirblock">
+      <div class="db-head"><span class="letter">A</span><span class="db-name">Campaign</span></div>
+        <p class="sw" lang="ar" dir="rtl">قوة: أوضح اتجاه في توصيل الفكرة، والصور هي البطل، وأرخص وأسرع إنتاج أسبوعي.</p>
+        <p class="sw" lang="ar" dir="rtl">ضعف: أقربهم لأسلوب الوكالات المعتاد، فمش هيفرقك عن غيرك بسهولة.</p>
+        <p class="sw" lang="ar" dir="rtl">تنازل: بتدفع في التفاصيل والتصوير مقابل السهولة.</p>
+    </div>
+    <div class="dirblock">
+      <div class="db-head"><span class="letter">B</span><span class="db-name">Editorial</span></div>
+        <p class="sw" lang="ar" dir="rtl">قوة: أرقى إحساس، وأقرب اتجاه لعميل أزياء يشوف نفسه فيه، وأقوى عربي مع أميري.</p>
+        <p class="sw" lang="ar" dir="rtl">ضعف: أبطأ في الإنتاج، وأقل مرونة لما النظام يكبر.</p>
+        <p class="sw" lang="ar" dir="rtl">تنازل: الفخامة مقابل السرعة، كل بوست بياخد وقت أطول.</p>
+    </div>
+    <div class="dirblock">
+      <div class="db-head"><span class="letter">C</span><span class="db-name">System</span></div>
+        <p class="sw" lang="ar" dir="rtl">قوة: أقوى نظام وأسهل تمدد، ومحدش شبهه، والسايت بيمشي كفصول واضحة.</p>
+        <p class="sw" lang="ar" dir="rtl">ضعف: الليمون والكوبالت أقرب لاستوديو كرييتف منها لبيت أزياء.</p>
+        <p class="sw" lang="ar" dir="rtl">تنازل: التميّز مقابل الدفء، وممكن يبان بارد على براند عناية.</p>
+    </div>
+    <div class="dirblock">
+      <div class="db-head"><span class="letter">D</span><span class="db-name">Quiet</span></div>
+        <p class="sw" lang="ar" dir="rtl">قوة: أهدى اتجاه وأدقهم في التفاصيل، ومناسب للعناية والعطور.</p>
+        <p class="sw" lang="ar" dir="rtl">ضعف: أقلهم تجاريًا وأقلهم ثباتًا في الذاكرة.</p>
+        <p class="sw" lang="ar" dir="rtl">تنازل: الهدوء مقابل البيع، ومحتاج شغل إضافي عشان يقنع عميل يدفع.</p>
+    </div>
     </div>
     <div class="verdict">
-<div class="verdict-inner">
-      <h3><span lang="ar">الخلاصة</span> <span class="en">Verdict</span></h3>
-      <p class="ar-body" lang="ar" dir="rtl">B هو الاتجاه اللي يوقف عليه العميل أول مرة: أفخم، وأقرب للأزياء، وأقوى عربي. C أقوى نظام وأقوى موقع، وأخذه كأساس لترتيب الاثني عشر بوست مع الاحتفاظ بهوية B. A أسرع إنتاج وأقرب للسوشيال. D أهدى واحد وأقلهم تجاريًا، يناسب العناية والعطور.</p>
-      <p class="en-line">B for the client-facing identity, C&rsquo;s chapter structure for the social grid.</p>
+      <div class="verdict-inner">
+        <h3><span lang="ar">التوصية</span> <span class="en">Recommendation</span></h3>
+        <p class="ar-body" lang="ar" dir="rtl">الترشيح: B. أقوى اتجاه على المعايير اللي تفرق مع أول عميل، ومعظم الدرجات العالية عنده في الجودة والتميّز والتوافق مع التصوير والاسم. خده هوية، وخد من C ترتيب الفصول في شبكة الاثني عشر بوست.</p>
+        <p class="en-line">B on the brief&rsquo;s rubric, with C&rsquo;s chapter structure for the social grid.</p>
       </div>
-      <p class="note">The weights are a judgement, not a measurement. The numbers shift if scale is weighted above first impression.</p>
+      <p class="honesty" lang="ar" dir="rtl">الدرجات حكم مهني على الشغل المنفّذ، مش نتائج اختبار جمهور أو بحث سوق. مفيش أي بيانات عملاء أو أرقام مبيعات ورا الأرقام دي.</p>
     </div>
   </section>
   <footer>

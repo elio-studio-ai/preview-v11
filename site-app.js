@@ -25,7 +25,7 @@ var L=q||st||'ar';if(L==='en')setLang('en',false);
 lb.addEventListener('click',function(){setLang(document.documentElement.lang==='en'?'ar':'en',true)});
 var els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
-var fab=document.querySelector('.fab'),hc=document.querySelector('.hero .cta-row'),ct=document.getElementById('contact'),ft=document.querySelector('footer');
+var fab=document.querySelector('.fab'),hc=document.querySelector('.dirhero')||document.querySelector('.hero .cta-row'),ct=document.getElementById('contact'),ft=document.querySelector('footer');
 if(fab&&'IntersectionObserver' in window){var st={h:true,c:false};function up(){fab.classList.toggle('off',st.h||st.c)}
  new IntersectionObserver(function(e){st.h=e[0].isIntersecting;up()}).observe(hc);
  var o2=new IntersectionObserver(function(e){e.forEach(function(x){if(x.target===ct||x.target===ft)st[x.target.id||'f']=x.isIntersecting;st.c=!!(st.contact||st.f);up()})});o2.observe(ct);o2.observe(ft)}
